@@ -2,7 +2,7 @@
 
 Automatic daily currency reference rates from [Frankfurter](https://frankfurter.dev/), with no account or API key. This separate provider plugin supplies chart data to a Sovra workspace through the host's approved dependency tools. It is not affiliated with Frankfurter.
 
-Open **Plugins**, install `Sovra-AI/sovra-market-data-plugin` and approve its single network address, `api.frankfurter.dev`. A workspace that declares this dependency can install it as part of its own permission review. Open **Skills → Check currency rates** or use `/check-currency-rates` to read a pair such as EUR/USD.
+Open **Plugins**, install `Sovra-AI/sovra-market-data-plugin` and approve its single network address, `api.frankfurter.dev`. A workspace that declares this dependency can install it as part of its own permission review. Open **Skills → Check currency rates** and choose **Try in chat** to insert the installed shortcut. Ask about a pair such as EUR/USD.
 
 Rates are daily reference observations, **not live trading quotes**. The tool provides dated points for a line chart. It provides no equity prices, fabricated OHLC candles, volume, order execution, financial-account access or personalized advice. Yahoo stock-history imports are a separate [Yahoo plugin](https://github.com/Sovra-AI/sovra-yahoo-finance-plugin).
 
