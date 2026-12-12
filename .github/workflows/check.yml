@@ -24,7 +24,7 @@ jobs:
           SOVRA_TEST_WASM=/tmp/provider.wasm node --test tests/wasm.mjs
       - name: Check committed module
         run: |
-          if test -f plugin.wasm; then cmp plugin.wasm /tmp/provider.wasm; fi
+          cmp plugin.wasm /tmp/provider.wasm
       - uses: actions/upload-artifact@v4
         with:
           name: provider-wasm
