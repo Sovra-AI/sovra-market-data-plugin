@@ -1,0 +1,32 @@
+name: Check provider
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - name: Install pinned Rust
+        run: rustup toolchain install 1.99.1 --profile minimal --component rustfmt,clippy --target wasm32-unknown-unknown
+      - run: cargo fmt --check
+      - run: cargo clippy --locked --all-targets -- -D warnings
+      - run: cargo test --locked
+      - name: Build sealed provider
+        run: cargo build --locked --release --target wasm32-unknown-unknown
+      - name: Test exact WebAssembly module
+        run: |
+          cp target/wasm32-unknown-unknown/release/sovra_market_data_plugin.wasm /tmp/provider.wasm
+          SOVRA_TEST_WASM=/tmp/provider.wasm node --test tests/wasm.mjs
+      - name: Check committed module
+        run: |
+          if test -f plugin.wasm; then cmp plugin.wasm /tmp/provider.wasm; fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: provider-wasm
+          path: /tmp/provider.wasm
+          if-no-files-found: error

@@ -1,0 +1,6 @@
+{
+  "name": "sovra-market-data-plugin",
+  "version": "1.0.0",
+  "description": "Check daily currency reference rates and their history automatically, without keys or account setup. Rates are not live trading quotes.",
+  "repository": "https://github.com/Sovra-AI/sovra-market-data-plugin"
+}
